@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magic Mirror – Capture Photo</title>
+    <link rel="stylesheet" href="camera.css" />
+</head>
+
+<body>
+    <div class="camera-page">
+        <div class="camera-header">
+            <span class="camera-logo">🪞</span>
+            <h1 class="camera-title">Capture Your Full-Body Photo</h1>
+            <p class="camera-subtitle">Position yourself so your whole body is inside the guide</p>
+        </div>
+
+        <!-- Live Camera View -->
+        <div id="camera-live-view">
+            <div class="camera-frame">
+                <video id="camera-video" autoplay playsinline></video>
+                <div class="camera-guide">
+                    <div class="body-outline"></div>
+                </div>
+                <div class="countdown-overlay" id="countdown-overlay">
+                    <span class="countdown-number" id="countdown-number">10</span>
+                </div>
+            </div>
+
+            <div class="camera-toolbar">
+                <input type="file" id="file-input" accept="image/*" style="display:none">
+                <button class="cam-btn cam-btn-secondary" id="btn-upload">📁 Upload Photo</button>
+                <button class="cam-btn cam-btn-secondary" id="btn-zoom">🔍 Mode: Waist-Up</button>
+                <button class="cam-btn cam-btn-secondary" id="btn-flip">🔄 Flip Camera</button>
+                <button class="cam-btn cam-btn-capture" id="btn-capture">
+                    <div class="capture-ring"></div>
+                </button>
+                <button class="cam-btn cam-btn-secondary" id="btn-timer">⏱️ Timer (10s)</button>
+            </div>
+        </div>
+
+        <!-- Preview View -->
+        <div id="camera-preview-view" style="display:none">
+            <div class="camera-frame">
+                <img id="preview-image" src="" alt="Preview" />
+            </div>
+            <div class="camera-toolbar">
+                <button class="cam-btn cam-btn-secondary" id="btn-retake">🔄 Retake</button>
+                <button class="cam-btn cam-btn-primary" id="btn-save">✅ Save Photo</button>
+            </div>
+        </div>
+
+        <!-- Success View -->
+        <div id="camera-success-view" style="display:none">
+            <div class="success-content">
+                <div class="success-icon">✅</div>
+                <h2 class="success-title">Photo Saved!</h2>
+                <p class="success-message">
+                    You can now close this tab. Right-click any product image on a shopping site
+                    and select "🪞 Try This On" to try on clothes.
+                </p>
+                <button class="cam-btn cam-btn-primary" id="btn-close-tab">Close Tab</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="camera.js"></script>
+</body>
+
+</html>

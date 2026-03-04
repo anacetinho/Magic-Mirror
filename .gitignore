@@ -1,0 +1,23 @@
+# Chrome Extension Temporary Data
+*.log
+Logs/
+result/
+.DS_Store
+Thumbs.db
+
+# Potential Local Backups
+*.bak
+*.tmp
+
+# IDE / Editor folders
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Node modules (if any)
+node_modules/
+package-lock.json
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

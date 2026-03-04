@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magic Mirror</title>
+    <link rel="stylesheet" href="popup.css" />
+</head>
+
+<body>
+    <div class="popup">
+        <div class="popup-header">
+            <span class="popup-logo">🪞</span>
+            <h1 class="popup-title">Magic Mirror</h1>
+        </div>
+
+        <!-- No Photo State -->
+        <div id="state-no-photo" class="popup-state">
+            <div class="status-badge status-inactive">
+                <span>📸</span> No photo captured yet
+            </div>
+            <button class="popup-btn popup-btn-primary" id="btn-take-photo">
+                📸 Take Full-Body Photo
+            </button>
+            <div class="tips">
+                <p class="tips-title">Tips for best results:</p>
+                <ul>
+                    <li>🧍 Stand 6-8 feet from camera</li>
+                    <li>💡 Good, even lighting</li>
+                    <li>🏠 Neutral background</li>
+                    <li>👤 Full body visible head to toe</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Photo Stored State -->
+        <div id="state-has-photo" class="popup-state" style="display:none">
+            <div class="status-badge status-active">
+                <span>✅</span> Photo stored & ready
+            </div>
+            <div class="photo-preview">
+                <img id="stored-photo-preview" src="" alt="Your photo" />
+            </div>
+            <div class="popup-actions">
+                <button class="popup-btn popup-btn-secondary" id="btn-retake">
+                    🔄 Retake
+                </button>
+                <button class="popup-btn popup-btn-danger" id="btn-clear">
+                    🗑️ Clear
+                </button>
+            </div>
+            <div class="instructions">
+                <p><strong>To try on clothes:</strong></p>
+                <p>Right-click any product image on a shopping site and select <em>"🪞 Try This On"</em></p>
+            </div>
+        </div>
+
+        <div class="popup-footer">
+            <button class="footer-link" id="btn-settings">⚙️ Settings</button>
+            <button class="footer-link" id="btn-help">❓ Help</button>
+        </div>
+    </div>
+
+    <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Magic Mirror – Settings</title>
+    <link rel="stylesheet" href="settings.css" />
+</head>
+
+<body>
+    <div class="settings-page">
+        <div class="settings-header">
+            <span class="settings-logo">🪞</span>
+            <h1 class="settings-title">Settings</h1>
+        </div>
+
+        <form id="settings-form">
+            <!-- ComfyUI Configuration -->
+            <section class="settings-section">
+                <h2 class="settings-section-title">🖥️ ComfyUI Configuration</h2>
+
+                <div class="form-group">
+                    <label class="form-label" for="comfyui-url">API Endpoint URL</label>
+                    <input class="form-input" id="comfyui-url" type="text" placeholder="http://YOUR_COMFYUI_URL:8188" />
+                    <p class="form-hint">The URL of your ComfyUI instance</p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="workflow-id">Workflow ID</label>
+                    <input class="form-input" id="workflow-id" type="text" placeholder="default" />
+                    <p class="form-hint">Optional workflow identifier</p>
+                </div>
+            </section>
+
+            <!-- Photo Settings -->
+            <section class="settings-section">
+                <h2 class="settings-section-title">📸 Photo Settings</h2>
+
+                <div class="form-group">
+                    <label class="form-label" for="image-quality">JPEG Quality</label>
+                    <div class="range-wrapper">
+                        <input class="form-range" id="image-quality" type="range" min="0.5" max="1" step="0.05"
+                            value="0.92" />
+                        <span class="range-value" id="quality-value">92%</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="max-height">Max Photo Height (px)</label>
+                    <select class="form-select" id="max-height">
+                        <option value="768">768px (Small)</option>
+                        <option value="1024" selected>1024px (Default)</option>
+                        <option value="1440">1440px (Large)</option>
+                        <option value="1920">1920px (Full HD)</option>
+                    </select>
+                </div>
+            </section>
+
+            <!-- Extension -->
+            <section class="settings-section">
+                <h2 class="settings-section-title">🔧 Extension</h2>
+
+                <div class="form-group">
+                    <label class="toggle-label">
+                        <input type="checkbox" id="extension-enabled" checked />
+                        <span class="toggle-switch"></span>
+                        <span>Enable context menu on all sites</span>
+                    </label>
+                </div>
+            </section>
+
+            <div class="settings-actions">
+                <button type="submit" class="settings-btn settings-btn-primary">💾 Save Settings</button>
+                <button type="button" class="settings-btn settings-btn-secondary" id="btn-reset">🔄 Reset to
+                    Defaults</button>
+            </div>
+        </form>
+
+        <!-- Help Section -->
+        <section class="settings-section" id="help">
+            <h2 class="settings-section-title">❓ Help & Troubleshooting</h2>
+            <div class="help-content">
+                <details>
+                    <summary>How do I use the virtual try-on?</summary>
+                    <p>1. Click the Magic Mirror icon and take your full-body photo.<br>
+                        2. Visit any clothing retailer website.<br>
+                        3. Right-click on a product image and select "🪞 Try This On".<br>
+                        4. Wait 10-20 seconds for the AI to process.<br>
+                        5. View your before/after comparison!</p>
+                </details>
+                <details>
+                    <summary>Camera access not working?</summary>
+                    <p>Make sure you've granted camera permissions. Go to <code>chrome://settings/content/camera</code>
+                        and ensure this extension is allowed.</p>
+                </details>
+                <details>
+                    <summary>ComfyUI connection failed?</summary>
+                    <p>Verify your ComfyUI server is running and the URL is correct. The default URL is
+                        <code>http://YOUR_COMFYUI_URL:8188</code>. Make sure the required models are installed.
+                    </p>
+                </details>
+                <details>
+                    <summary>Try-on not looking right?</summary>
+                    <p>For best results:<br>
+                        • Use a well-lit, full-body photo.<br>
+                        • Product images should have clean, white backgrounds.<br>
+                        • Simple poses work better than complex ones.</p>
+                </details>
+                <details>
+                    <summary>Privacy & Data</summary>
+                    <p>Your photo is stored locally in the browser only. It is never sent to third parties. The only
+                        external request is to your ComfyUI server for image processing.</p>
+                </details>
+            </div>
+        </section>
+    </div>
+
+    <script src="settings.js"></script>
+</body>
+
+</html>
